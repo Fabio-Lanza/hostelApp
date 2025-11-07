@@ -1,10 +1,12 @@
 import styled from "styled-components";
 import { NavLink } from "react-router-dom";
+import {HiOutlineCalendar, HiOutlineCog6Tooth, HiOutlineHome, HiOutlineHomeModern, HiOutlineUsers} from 'react-icons/hi2'
 
 const NavList = styled.ul`
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
+  margin-top: 30px;
 `;
 
 const StyledNavLink = styled(NavLink)`
@@ -21,9 +23,9 @@ const StyledNavLink = styled(NavLink)`
     transition: all 0.3s;
     margin-top: 10px;
     
+    
   }
 
-  /* This works because react-router places the active class on the active NavLink */
   &:hover,
   &:active,
   &.active:link,
@@ -31,7 +33,7 @@ const StyledNavLink = styled(NavLink)`
     color: var(--color-grey-800);
     background-color: var(--color-grey-50);
     border-radius: var(--border-radius-sm);
-    border: 1px solid var(--color-grey-100);
+    
   }
 
   & svg {
@@ -54,10 +56,34 @@ function MainNav() {
     <nav>
       <NavList>
         <li>
-          <StyledNavLink to="/dashboard">Home</StyledNavLink>
+          <StyledNavLink to="/dashboard">
+            <HiOutlineHome/>
+            Home
+            </StyledNavLink >
         </li>
         <li>
-          <StyledNavLink to="/bookings">Bookings</StyledNavLink>
+          <StyledNavLink to="/bookings">
+          <HiOutlineCalendar/>
+          Bookings
+          </StyledNavLink>
+        </li>
+        <li>
+          <StyledNavLink to="/cabins">
+          <HiOutlineHomeModern/>
+          Cabins
+          </StyledNavLink>
+        </li>
+        <li>
+          <StyledNavLink to="/users">
+          <HiOutlineUsers/>
+          Users
+          </StyledNavLink>
+        </li>
+        <li>
+          <StyledNavLink to="/settings">
+          <HiOutlineCog6Tooth/>
+          Settings
+          </StyledNavLink>
         </li>
       </NavList>
     </nav>
